@@ -225,11 +225,11 @@
   .demo-l { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.2); }
   .demo-l i { display: block; height: 100%; width: 0; background: var(--sage); }
   .hooks { display: grid; gap: 0; border-top: 2px solid var(--mline); margin-bottom: 30px; }
-  .hooks button { background: none; border: 0; border-bottom: 1px solid var(--mline); padding: 14px 0; text-align: left; display: grid; grid-template-columns: 30px 1fr; gap: 10px; color: var(--milk-dim); }
-  .hooks button b { color: var(--milk); font-size: 19px; font-weight: 800; display: block; }
-  .hooks button small { font-size: 13px; }
-  .hooks button[aria-pressed="true"] b { color: var(--sage); }
-  .hooks button i { font-style: normal; font-family: var(--mono); font-size: 13px; padding-top: 4px; }
+  .hooks .hk { background: none; border: 0; border-bottom: 1px solid var(--mline); padding: 14px 0; text-align: left; display: grid; grid-template-columns: 30px 1fr; gap: 10px; color: var(--milk-dim); }
+  .hooks .hk b { color: var(--milk); font-size: 19px; font-weight: 800; display: block; }
+  .hooks .hk small { font-size: 13px; }
+  .hooks .hk.on b { color: var(--sage); }
+  .hooks .hk i { font-style: normal; font-family: var(--mono); font-size: 13px; padding-top: 4px; }
   .beats { width: 100%; border-collapse: collapse; font-size: 14px; }
   .beats td { border-bottom: 1px solid var(--mline); padding: 10px 8px 10px 0; vertical-align: top; }
   .beats td:first-child { font-family: var(--mono); color: var(--sage); white-space: nowrap; width: 82px; }
@@ -515,30 +515,26 @@
   <div class="wrap">
     <p class="eyebrow">Рилс, с которого мы бы начали</p>
     <h2>Ваш же ролик, <mark>другой порядок</mark></h2>
-    <p class="lead">Ролик с тортом-бутербродом от 8 ноября уже снят хорошо: целый торт, нож, срез с медовиком. Но весь ролик на экране стоит название «BLACK CAVIAR SANDWICH CAKE», по-английски и без интриги. Мы бы перемонтировали те же кадры: сначала хук, потом разрез, в конце цена и слово для Direct. Ниже эскиз на ваших кадрах, а не готовый ролик.</p>
+    <p class="lead">Ролик с тортом-бутербродом от 8 ноября уже снят хорошо: целый торт, нож, срез с медовиком. Но весь ролик на экране стоит название «BLACK CAVIAR SANDWICH CAKE», по-английски и без интриги. Мы бы перемонтировали те же кадры: сначала хук, потом разрез, в конце цена и слово для Direct. Ниже уже смонтированное демо на ваших кадрах: титр убрали кадрированием, добавили хук, состав, цену и слово для Direct.</p>
     <div class="reel-grid">
       <div>
-        <div class="vphone" id="vphone" aria-label="Эскиз рилса, автопроигрывание">
-          <div class="fr zoom" data-d="1400"><img src="img/f1.jpg" alt=""><div class="band"><span id="hookCap">Это не бутерброд.</span></div></div>
-          <div class="fr" data-d="1300"><img src="img/f2.jpg" alt=""><div class="band"><span>режем…</span></div></div>
-          <div class="fr zoom" data-d="1700"><img src="img/f3.jpg" alt=""><div class="band"><span>внутри <mark>медовик</mark> с карамелью</span></div></div>
-          <div class="fr endcard" data-d="2600"><img src="img/avatar.jpg" alt=""><b>Торт-бутерброд<br>1 кг · 150 ₾</b><span>Слово «ИКРА» в Direct</span><small>@13.bakeshop · Батуми и Чакви</small></div>
-          <div class="demo-l"><i id="prog"></i></div>
-        </div>
-        <p class="note" style="margin-top:10px;text-align:center">эскиз на кадрах из вашего рилса · ~7 секунд · по кругу</p>
+        <div class="vphone"><video src="video/reel.mp4" poster="video/poster.jpg" controls playsinline loop preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
+        <p class="note" style="margin-top:10px;text-align:center">демо-монтаж на кадрах из вашего рилса · 12 секунд · со звуком</p>
       </div>
       <div>
-        <p class="eyebrow" style="margin-bottom:8px">Хук · выберите</p>
+        <p class="eyebrow" style="margin-bottom:8px">Хук · в демо вариант A, есть ещё два</p>
         <div class="hooks" id="hooks">
-          <button aria-pressed="true" data-h="Это не бутерброд."><i>A</i><span><b>«Это не бутерброд.»</b><small>Ломает ожидание за секунду. Под любой торт-иллюзию.</small></span></button>
-          <button aria-pressed="false" data-h="Гости потянутся за хлебом."><i>B</i><span><b>«Гости потянутся за хлебом.»</b><small>Сразу про праздничный стол, то есть про повод купить.</small></span></button>
-          <button aria-pressed="false" data-h="Угадайте, что внутри"><i>C</i><span><b>«Угадайте, что внутри»</b><small>Зовёт в комментарии. Ответ в конце ролика.</small></span></button>
+          <div class="hk on"><i>A</i><span><b>«Это не бутерброд.»</b><small>Ломает ожидание за секунду. Под любой торт-иллюзию.</small></span></div>
+          <div class="hk"><i>B</i><span><b>«Гости потянутся за хлебом.»</b><small>Сразу про праздничный стол, то есть про повод купить.</small></span></div>
+          <div class="hk"><i>C</i><span><b>«Угадайте, что внутри»</b><small>Зовёт в комментарии. Ответ в конце ролика.</small></span></div>
         </div>
         <table class="beats">
-          <tr><td>0.0–1.4 с</td><td>Общий план торта, будто это настоящий бутерброд. Вместо английского названия хук крупно в верхней трети.</td></tr>
-          <tr><td>1.4–2.7 с</td><td>Нож входит. Звук хруста, без музыки на эту секунду.</td></tr>
-          <tr><td>2.7–4.4 с</td><td>Срез крупно, плавный наезд. «Внутри медовик с карамелью».</td></tr>
-          <tr><td>4.4–7.0 с</td><td>Финальная карточка: вес, цена, кодовое слово. Ролик закольцован на первый кадр.</td></tr>
+          <tr><td>0.0–2.1 с</td><td>Хук в свободном месте над тортом: «Это не бутерброд.» и мелко «и это не икра». Английского титра нет, кадр чуть приближен.</td></tr>
+          <tr><td>2.1–3.8 с</td><td>Вспышка на сильную долю, нож входит. Плашка «Режем ↓».</td></tr>
+          <tr><td>3.8–5.5 с</td><td>Срез с медовиком: «Это медовик, а икра из мармелада».</td></tr>
+          <tr><td>5.5–7.3 с</td><td>Вилка в разрезе, состав по одной строке на долю: коржи, крем, карамель, орех.</td></tr>
+          <tr><td>7.3–8.7 с</td><td>Цена отдельным кадром: 150 ₾ за килограмм.</td></tr>
+          <tr><td>8.7–12.1 с</td><td>Финал в вашей гамме: «Торт-бутерброд», предзаказ, «Слово ИКРА в Direct», ник.</td></tr>
           <tr><td>подпись</td><td>Первая строка повторяет хук, дальше состав, цена и «слово ИКРА в Direct», как в вашем посте от 8 ноября.</td></tr>
           <tr><td>съёмка</td><td>Для этого ролика переснимать не нужно, кадры уже есть. Для следующих: штатив, тот же свет, три плана (целиком, нож, срез).</td></tr>
         </table>
@@ -663,24 +659,6 @@
   });
   renderPhone();
 
-  // эскиз рилса
-  const frs = [...document.querySelectorAll("#vphone .fr")];
-  const total = frs.reduce((s, f) => s + +f.dataset.d, 0);
-  const prog = document.getElementById("prog");
-  let fi = 0, t0 = performance.now();
-  function show(i) { frs.forEach((f, k) => { f.classList.toggle("on", k === i); if (k === i && f.classList.contains("zoom")) { const im = f.querySelector("img"); im.style.animation = "none"; im.offsetWidth; im.style.animation = ""; } }); }
-  function tick(now) {
-    let el = (now - t0) % total, acc = 0, i = 0;
-    for (; i < frs.length; i++) { acc += +frs[i].dataset.d; if (el < acc) break; }
-    if (i !== fi) { fi = i; show(i); }
-    prog.style.width = (el / total * 100) + "%";
-    requestAnimationFrame(tick);
-  }
-  show(0); requestAnimationFrame(tick);
-  document.querySelectorAll("#hooks button").forEach(b => b.onclick = () => {
-    document.querySelectorAll("#hooks button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    document.getElementById("hookCap").textContent = b.dataset.h; t0 = performance.now(); fi = -1;
-  });
 </script>
 </body>
 </html>
