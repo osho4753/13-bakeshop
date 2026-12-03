@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>13.bakeshop × NoRules: что работает и что поправить</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
   :root {
     color-scheme: light;
@@ -203,6 +203,35 @@
   .pf-notes li b { display: block; font-size: 16px; }
   @media (max-width: 860px) { .pf-wrap { grid-template-columns: 1fr; } .phone { margin: 0 auto; height: 640px; } .seg { display: flex; } .seg button { flex: 1; } }
 
+  /* стиль с нами */
+  .st-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start; margin-top: 36px; }
+  .st-wrap > * { min-width: 0; }
+  .st-ctl { display: grid; gap: 10px; margin-bottom: 18px; }
+  .st-ctl .seg { justify-self: start; margin-bottom: 0; }
+  .pal { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pal button { display: flex; align-items: center; gap: 8px; background: none; border: 2px solid var(--line); padding: 6px 10px 6px 6px; font: 600 13px var(--sans); color: var(--ink); }
+  .pal button[aria-pressed="true"] { border-color: var(--ink); }
+  .pal button i { display: flex; } .pal button i b { width: 14px; height: 22px; display: block; }
+  #phone2 .ig-grid div { display: grid; }
+  .tA { place-items: center; text-align: center; padding: 10px; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.02; }
+  .tA small { display: block; font: 600 8px/1.3 var(--sans); font-style: normal; letter-spacing: .18em; text-transform: uppercase; margin-top: 8px; }
+  .pA { filter: saturate(.82) contrast(1.04) brightness(1.02); }
+  .pA::after { content: ""; position: absolute; inset: 0; background: var(--tint); mix-blend-mode: soft-light; opacity: .55; }
+  .pA em.cA { position: absolute; left: 7px; top: 6px; font: italic 500 13px/1 "Cormorant Garamond", serif; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+  .tB { align-content: space-between; padding: 8px 22px 8px 8px; font: 900 15px/0.92 var(--sans); text-transform: uppercase; letter-spacing: -0.02em; }
+  .tB small { font: 600 8px/1.2 var(--sans); letter-spacing: .08em; }
+  .fB { padding: 30% 14% 10%; }
+  .fB > span { background: center / cover; display: block; width: 100%; height: 100%; }
+  .fB > b { position: absolute; left: 7px; right: 7px; top: 6px; font: 900 12px/0.95 var(--sans); text-transform: uppercase; letter-spacing: -0.01em; }
+  .hB > b { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 7px 7px; font: 900 13px/0.95 var(--sans); text-transform: uppercase; letter-spacing: -0.01em; }
+  .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 6px; }
+  .moods img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border: 1px solid var(--line); }
+  .st-notes h3 { margin: 22px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+  .st-notes ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .st-notes li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .st-notes li b { display: block; font-size: 15px; }
+  @media (max-width: 860px) { .st-wrap { grid-template-columns: 1fr; } .moods { grid-template-columns: repeat(4, 1fr); } }
+
   /* рилс */
   .reel-grid { display: grid; grid-template-columns: 300px 1fr; gap: 48px; margin-top: 36px; align-items: start; }
   .vphone { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border: 8px solid var(--milk); position: relative; overflow: hidden; background: #111; }
@@ -259,7 +288,7 @@
   <div class="wrap">
     <div class="logo"><b>no</b><i>/</i><b>rules</b><span>agency</span></div>
     <nav class="nav" aria-label="Разделы">
-      <a href="#score">Счёт профиля</a><a href="#good">Что работает</a><a href="#fix">Что поправить</a><a href="#reels">Рилсы</a><a href="#profile">До / после</a><a href="#reel">Рилс</a>
+      <a href="#score">Счёт профиля</a><a href="#good">Что работает</a><a href="#fix">Что поправить</a><a href="#reels">Рилсы</a><a href="#profile">До / после</a><a href="#style">С нами</a><a href="#reel">Рилс</a>
     </nav>
   </div>
 </header>
@@ -510,6 +539,25 @@
   </div>
 </section>
 
+<!-- 6b · стиль с нами -->
+<section id="style">
+  <div class="wrap">
+    <p class="eyebrow">Как ваш Инстаграм выглядел бы с нами</p>
+    <h2>Два направления, <mark>три палитры</mark> в каждом</h2>
+    <p class="lead">Выше были правки, которые можно сделать за вечер. Здесь следующий шаг: единый визуальный стиль ленты. Мы собрали два направления по референсам и примерили их на ваши же фото. Это набросок, финальную палитру и шрифты подберём вместе с вами.</p>
+    <div class="st-wrap">
+      <div>
+        <div class="st-ctl">
+          <div class="seg" role="group" aria-label="Направление"><button aria-pressed="true" data-st="A">A · Редакционный</button><button aria-pressed="false" data-st="B">B · Яркий коммерческий</button></div>
+          <div class="pal" id="pal" role="group" aria-label="Палитра"></div>
+        </div>
+        <div class="phone" id="phone2"></div>
+      </div>
+      <div class="st-notes" id="stNotes"></div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 · рилс -->
 <section class="dark" id="reel">
   <div class="wrap">
@@ -658,6 +706,94 @@
     document.getElementById("phone").scrollTop = 0;
   });
   renderPhone();
+
+  // стиль с нами: два направления × три палитры
+  const ST = {
+    A: {
+      pals: [
+        { n: "Крем и эспрессо", bg: "#f3ede4", ink: "#3a2418", acc: "#c98a4b", tint: "#e8b98a" },
+        { n: "Бордо", bg: "#f1e7e1", ink: "#4a1018", acc: "#8c1c2b", tint: "#c0485a" },
+        { n: "Графит и молоко", bg: "#ecebe7", ink: "#1b1b1b", acc: "#8a857a", tint: "#9aa0a6" }
+      ],
+      hl: [["Как заказать", "?"], ["Цены", "₾"], ["Отзывы", "★"], ["Новый год", "№"], ["Торты", "Т"]],
+      tiles: [
+        ["p", "g8", "шкатулка", 1], ["t", "Это не<br>бутерброд.", "рилс · что внутри", 1, "bg"], ["p", "g7", ""],
+        ["p", "g3", "моти"], ["t", "№13", "bakeshop · Батуми", 0, "acc"], ["p", "g6", ""],
+        ["p", "r4", ""], ["t", "Новый год<br>за столом", "предзаказ открыт", 0, "ink"], ["p", "g9", "наполеон"],
+        ["p", "r5", ""], ["p", "r3", "шу"], ["t", "Диана<br>и её торты", "знакомство", 0, "bg"]
+      ],
+      moods: ["a03", "a08", "a09", "a11"],
+      title: "A · Редакционный",
+      notes: [
+        ["Один торт, один герой", "Чистый фон, свет сбоку, как на ваших лучших кадрах. Торт снимаем как предмет в журнале."],
+        ["Каждый третий пост: текстовая плитка", "Хук, сезон, знакомство с Дианой. Плитка в цвет палитры, поэтому сетка не пестрит."],
+        ["Одна цветокоррекция на всё", "Тёплые тени, чуть приглушённый цвет. Лента выглядит как одна серия."],
+        ["Подписи мелкие, курсивом", "Работает на премиальные торты и иллюзии, где продукт и так останавливает взгляд."],
+        ["Кому подходит", "Если цель: продавать дороже и брать большие заказы на праздники."]
+      ]
+    },
+    B: {
+      pals: [
+        { n: "Карамель", bg: "#141414", ink: "#141414", acc: "#d9873e", c2: "#f3ede4" },
+        { n: "Фисташка и вишня", bg: "#7a1222", ink: "#7a1222", acc: "#bccb93", c2: "#f4d9dc" },
+        { n: "Небо и шоколад", bg: "#3a2418", ink: "#3a2418", acc: "#a9d2ee", c2: "#f6dfb8" }
+      ],
+      hl: [["Как заказать", "?"], ["Цены", "₾"], ["Отзывы", "★"], ["Новый год", "НГ"], ["Мини", "М"]],
+      tiles: [
+        ["h", "g8", "Это не шкатулка.", 1], ["c", "Новый год<br>предзаказ", "слово «ИКРА» в Direct", 1, "acc"], ["f", "g7", "Десерт недели", 0, "c2"],
+        ["f", "g3", "Моти-чизкейк", 0, "acc"], ["h", "g9", "Наполеон · 4 вкуса"], ["c", "Как<br>заказать", "3 шага · в закрепе", 0, "ink"],
+        ["f", "g6", "Баскский чизкейк", 0, "c2"], ["h", "r5", "Это не скала"], ["c", "Что<br>внутри?", "ответ в карусели", 0, "acc"],
+        ["f", "r3", "Шу", 0, "acc"], ["h", "r6", "Это не мох"], ["f", "r4", "Муссовые торты", 0, "c2"]
+      ],
+      moods: ["b17", "b20", "b23", "b26"],
+      title: "B · Яркий коммерческий",
+      notes: [
+        ["Цвет на каждый пост", "Однотонный фон, продукт в центре, крупный заголовок. Пост читается с первой секунды."],
+        ["Заголовки по-русски и коротко", "Что это и как заказать. Английские надписи на обложках уходят."],
+        ["Три цвета чередуются", "Ленту узнают в рекомендациях ещё до того, как прочитают ник."],
+        ["Без стикеров и рисунков", "Только цвет, фото и шрифт. Так макет не устаревает через сезон."],
+        ["Кому подходит", "Мини-десерты, сезонные наборы, праздничные предзаказы: всё, что продаётся быстрым решением."]
+      ]
+    }
+  };
+  let st = "A", pi = 0;
+  function renderStyle() {
+    const S = ST[st], P = S.pals[pi], A = st === "A";
+    document.getElementById("pal").innerHTML = S.pals.map((q, k) =>
+      `<button aria-pressed="${k === pi}" data-pi="${k}"><i>${[q.bg === q.ink ? q.c2 : q.bg, q.acc, q.ink].map(c => `<b style="background:${c}"></b>`).join("")}</i>${q.n}</button>`).join("");
+    document.querySelectorAll("[data-pi]").forEach(b => b.onclick = () => { pi = +b.dataset.pi; renderStyle(); });
+    const col = k => k === "bg" ? (A ? P.bg : P.c2) : P[k];
+    const txt = k => k === "ink" ? (A ? P.bg : P.acc) : (A && k === "acc") ? P.bg : P.ink;
+    const tile = ([kind, a, b, pin, c]) => {
+      const pn = pin ? "<s>📌</s>" : "";
+      if (kind === "p") return `<div class="pA" style="--tint:${P.tint};background-image:url(${IMG(a)})">${b ? `<em class="cA">${b}</em>` : ""}${pn}</div>`;
+      if (kind === "t") return `<div class="tA" style="background:${col(c)};color:${txt(c)}"><span>${a}<small>${b}</small></span>${pn ? pn.replace("<s>", `<s style="color:${txt(c)}">`) : ""}</div>`;
+      if (kind === "c") return `<div class="tB" style="background:${col(c)};color:${txt(c)}"><span>${a}</span><small>${b}</small>${pn}</div>`;
+      if (kind === "f") return `<div class="fB" style="background:${col(c)}"><b style="color:${P.ink}">${b}</b><span style="background-image:url(${IMG(a)})"></span></div>`;
+      return `<div class="hB" style="background-image:url(${IMG(a)})"><b style="background:${P.acc};color:${P.ink}">${b}</b>${pn}</div>`;
+    };
+    const hlBg = A ? P.bg : P.acc, hlC = P.ink;
+    document.getElementById("phone2").innerHTML = `
+      <div class="ig-bar">13.bakeshop</div>
+      <div class="ig-head"><span class="ring" style="background:conic-gradient(${P.acc},${A ? P.ink : P.c2},${P.acc})"><img src="${IMG("avatar")}" alt="Аватар 13.bakeshop"></span>
+        <div class="ig-nums"><div><b>192</b>публикации</div><div><b>669</b>подписчиков</div><div><b>1</b>подписка</div></div></div>
+      <div class="ig-bio"><div class="nm">Торты и десерты | Batumi &amp; Chakvi</div><div class="cat">Кондитерская</div>${BIO[0].replace(/\n/g, "<br>")}<br><span class="lk">🔗 карта десертов</span></div>
+      <div class="ig-btns"><span>Подписаться</span><span>Сообщение</span></div>
+      <div class="ig-hl">${S.hl.map(([t, c]) => `<div><i class="t" style="background:${hlBg};color:${hlC};border-color:${A ? P.acc : P.acc};${A ? "font:italic 600 22px 'Cormorant Garamond',serif" : "font-weight:900"}">${c}</i>${t}</div>`).join("")}</div>
+      <div class="ig-tabs"><span>▦</span><span>▶</span><span>☺</span></div>
+      <div class="ig-grid">${S.tiles.map(tile).join("")}</div>`;
+    document.getElementById("stNotes").innerHTML = `
+      <h3 style="margin-top:0">${S.title}</h3>
+      <div class="moods">${S.moods.map(m => `<img src="img/ref/${m}.jpg" alt="Референс" loading="lazy">`).join("")}</div>
+      <p class="note" style="margin:0 0 16px">референсы с Pinterest, по ним собрано направление</p>
+      <ul>${S.notes.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join("")}</ul>
+      <p class="note" style="margin-top:14px">Фото в макете ваши, цвет на них наложен прямо в браузере, чтобы показать идею. В работе это будет нормальная цветокоррекция и новые съёмки под выбранный стиль. Цифры профиля оставили как сейчас: стиль сам по себе подписчиков не обещает.</p>`;
+  }
+  document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
+    st = b.dataset.st; pi = 0; document.querySelectorAll("[data-st]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderStyle();
+    document.getElementById("phone2").scrollTop = 0;
+  });
+  renderStyle();
 
 </script>
 </body>
