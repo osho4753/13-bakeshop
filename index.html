@@ -243,6 +243,9 @@
   .mgrid figcaption.no { background: var(--amber); }
   .mgrid.three img { filter: saturate(.85); }
   .focus { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); }
+  .fh { font: 900 34px/1.1 var(--sans); letter-spacing: -0.01em; margin: 8px 0 22px; max-width: 900px; }
+  .fh mark { background: var(--forest); color: var(--milk); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  @media (max-width: 860px) { .fh { font-size: 24px; } }
   .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; } .fgrid > * { min-width: 0; }
   .fcard { border: 2px solid var(--ink); padding: 26px; background: var(--paper); }
   .fcard.idea { border-color: var(--forest); background: var(--forest); color: var(--milk); } .fcard.idea .fn { color: var(--sage); }
@@ -607,7 +610,8 @@
     </div>
 
     <div class="focus">
-      <p class="pt">Три вещи, на которые мы делаем упор</p>
+      <p class="pt">Упор</p>
+      <h3 class="fh">Три ваших проблемных места, на которые нужно сделать упор. <mark>С ними мы вам поможем.</mark></h3>
       <div class="fgrid">
         <div class="fcard">
           <span class="fn">01</span>
