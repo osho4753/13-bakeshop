@@ -218,6 +218,26 @@
   .duo figcaption { position: absolute; left: 6px; bottom: 6px; font: 600 11px var(--mono); background: var(--amber); color: var(--ink); padding: 2px 6px; }
   .duo figcaption.ok { background: var(--sage); }
   @media (max-width: 820px) { .vfacts { grid-template-columns: 1fr; } }
+  .pal2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+  .pal2 > *, .mood > * { min-width: 0; }
+  .pt { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); margin: 0 0 12px; }
+  .pt.ok { color: var(--forest); } .pt.no { color: var(--amber); }
+  .sw4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  .sw4 div { aspect-ratio: 3 / 4; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sw4 b { font-size: 15px; line-height: 1.1; } .sw4 span { font: 500 11px var(--mono); opacity: .75; margin-top: 3px; }
+  .combos { display: grid; gap: 12px; }
+  .combo { display: flex; } .combo i { flex: 1; height: 64px; border: 1px solid var(--line); margin-right: -1px; }
+  .combo span { flex: 0 0 58%; padding-left: 16px; font-size: 14px; color: var(--ink-dim); line-height: 1.35; }
+  .combo span b { display: block; color: var(--ink); font-size: 16px; }
+  .mood { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); }
+  .mgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mgrid figure { margin: 0; position: relative; } .mgrid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .mgrid figcaption { position: absolute; left: 6px; right: 6px; bottom: 6px; font: 600 11px/1.25 var(--sans); background: var(--sage); color: var(--ink); padding: 4px 6px; }
+  .mgrid figcaption.no { background: var(--amber); }
+  .mgrid.three img { filter: saturate(.85); }
+  .rules { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
+  .rules li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  @media (max-width: 860px) { .pal2, .mood { grid-template-columns: 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } .mgrid.three { grid-template-columns: repeat(3, 1fr); } }
   /* стиль с нами */
   .st-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start; margin-top: 36px; }
   .st-wrap > * { min-width: 0; }
@@ -303,7 +323,7 @@
   <div class="wrap">
     <div class="logo"><b>no</b><i>/</i><b>rules</b><span>agency</span></div>
     <nav class="nav" aria-label="Разделы">
-      <a href="#score">Тест NoRules</a><a href="#good">Что работает</a><a href="#fix">Что мешает</a><a href="#reels">Вывод</a><a href="#profile">До / после</a><a href="#style">С нами</a><a href="#reel">Рилс</a>
+      <a href="#score">Тест NoRules</a><a href="#good">Что работает</a><a href="#fix">Что мешает</a><a href="#reels">Вывод</a><a href="#dir">Направление</a>
     </nav>
   </div>
 </header>
@@ -512,86 +532,60 @@
   </div>
 </section>
 
-<!-- 6 · профиль до / после -->
-<section id="profile">
+<!-- 6 · направление -->
+<section id="dir">
   <div class="wrap">
-    <p class="eyebrow">Как это будет выглядеть</p>
-    <h2>Тот же профиль, <mark>после правок</mark></h2>
-    <p class="lead">Фото и стиль остаются вашими. Меняются только поля, порядок и подписи на обложках. Переключите и полистайте.</p>
-    <div class="pf-wrap">
-      <div>
-        <div class="seg" role="group" aria-label="Версия профиля"><button aria-pressed="true" data-pf="now">Сейчас</button><button aria-pressed="false" data-pf="new">После правок</button></div>
-        <div class="phone" id="phone"></div>
-      </div>
-      <div class="pf-notes">
-        <ol>
-          <li><b>Категория «Кондитерская»</b>вместо «Деятель искусств».</li>
-          <li><b>Био: сначала заказ, потом Диана</b>что, где, как заказать, сезонный повод.</li>
-          <li><b>Хайлайты по вопросам</b>«Как заказать» и «Цены» первыми, вкусы в одном кружке.</li>
-          <li><b>Три закрепа</b>коллекция, лучший рилс, знакомство с Дианой.</li>
-          <li><b>Подписи на обложках по-русски</b>сетка читается без тапа.</li>
-          <li><b>Кольцо сторис</b>профиль с живой сторис выглядит открытым. Сейчас кольца не было.</li>
-        </ol>
-        <p class="note" style="margin-top:14px">Пост «Знакомьтесь, Диана» в макете обозначен условно: его ещё нет, это предложение.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <p class="eyebrow">Направление</p>
+    <h2>Куда бы мы <mark>двигались</mark></h2>
+    <p class="lead">Это не готовый стиль, а направление. Готовый вид предложим, когда увидим ваши видео, съёмки и то, что нравится вам самой. Пока коротко: какие цвета у вас уже хорошо работают вместе и что к ним можно добавить.</p>
 
-<!-- 6b · стиль с нами -->
-<section id="style">
-  <div class="wrap">
-    <p class="eyebrow">Как ваш Инстаграм выглядел бы с нами</p>
-    <h2>Два направления, <mark>три палитры</mark> в каждом</h2>
-    <p class="lead">Ваши лучшие посты сняты на белом фоне, к этому и предлагаем вернуться: один стиль на светлой базе. Мы собрали два направления по референсам и примерили их на ваши же фото. Нам больше всего нравится «Небо и шоколад», но палитру выберем вместе с вами.</p>
-    <div class="st-wrap">
+    <div class="pal2">
       <div>
-        <div class="st-ctl">
-          <div class="seg" role="group" aria-label="Направление"><button aria-pressed="false" data-st="A">A · Редакционный</button><button aria-pressed="true" data-st="B">B · Яркий коммерческий</button></div>
-          <div class="pal" id="pal" role="group" aria-label="Палитра"></div>
+        <p class="pt">Ваши цвета · уже есть в лучших фото</p>
+        <div class="sw4">
+          <div style="background:#F1EFEB;color:#48281F"><b>Белый фон</b><span>#F1EFEB</span></div>
+          <div style="background:#C9A46A;color:#2a1810"><b>Медовый корж</b><span>#C9A46A</span></div>
+          <div style="background:#9D6A3F;color:#F1EFEB"><b>Карамель</b><span>#9D6A3F</span></div>
+          <div style="background:#48281F;color:#F1EFEB"><b>Шоколад</b><span>#48281F</span></div>
         </div>
-        <div class="phone" id="phone2"></div>
+        <p class="note">Светлый фон и тёплые оттенки самих десертов. Из этого собирается спокойная, «вкусная» база.</p>
       </div>
-      <div class="st-notes" id="stNotes"></div>
+      <div>
+        <p class="pt">Можно добавить · один акцент, не все сразу</p>
+        <div class="combos">
+          <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#A9D2EE;flex:1.4"></i><span><b>Шоколад + небо</b>Нам нравится больше всего: свежо и необычно для кондитерской.</span></div>
+          <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#C9A46A"></i><i style="background:#BCCB93;flex:1.4"></i><span><b>Мёд + фисташка</b>Мягко, по-весеннему, хорошо с муссовыми тортами.</span></div>
+          <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#8C1C2B;flex:1.4"></i><span><b>Шоколад + вишня</b>Праздничнее и дороже, к Новому году и тортам на заказ.</span></div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<!-- 7 · рилс -->
-<section class="dark" id="reel">
-  <div class="wrap">
-    <p class="eyebrow">Рилс, с которого мы бы начали</p>
-    <h2>Ваш же ролик, <mark>другой порядок</mark></h2>
-    <p class="lead">Ролик с тортом-бутербродом от 8 ноября уже снят хорошо: целый торт, нож, срез с медовиком. Но весь ролик на экране стоит название «BLACK CAVIAR SANDWICH CAKE», по-английски и без интриги. Мы перемонтировали те же кадры в формат «угадай»: вопрос «Бутерброд или торт?», отсчёт 3-2-1, на дропе разрез и ответ, потом начинка. Формат «угадай» держит зрителя до ответа, а ответ и есть продукт.</p>
-    <div class="reel-grid">
+    <div class="mood">
       <div>
-        <div class="vphone"><video src="video/reel2.mp4" poster="video/poster.jpg" controls playsinline loop preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
-        <p class="note" style="margin-top:10px;text-align:center">демо-монтаж на кадрах из вашего рилса · 16 секунд · со звуком</p>
+        <p class="pt ok">Так работает</p>
+        <div class="mgrid">
+          <figure><img src="img/mood/a03.jpg" alt="Лента пекарни в одном стиле на светлом фоне" loading="lazy"><figcaption>один фон на всю ленту</figcaption></figure>
+          <figure><img src="img/mood/a08.jpg" alt="Торт крупно на однотонном фоне" loading="lazy"><figcaption>один торт, один цвет</figcaption></figure>
+          <figure><img src="img/mood/b23.jpg" alt="Пончик на однотонном фоне с заголовком" loading="lazy"><figcaption>заголовок сверху, текст ниже</figcaption></figure>
+          <figure><img src="img/mood/b26.jpg" alt="Кусок торта на вилке на голубом фоне" loading="lazy"><figcaption>продукт в центре, много воздуха</figcaption></figure>
+          <figure><img src="img/mood/b17.jpg" alt="Постер с круассаном и крупной надписью" loading="lazy"><figcaption>крупная надпись, одно фото</figcaption></figure>
+          <figure><img src="img/mood/b21.jpg" alt="Лента в двух чередующихся цветах" loading="lazy"><figcaption>два цвета чередуются</figcaption></figure>
+        </div>
       </div>
       <div>
-        <p class="eyebrow" style="margin-bottom:8px">Хук · в демо вариант A, есть ещё два</p>
-        <div class="hooks" id="hooks">
-          <div class="hk on"><i>A</i><span><b>«Бутерброд или торт?» + отсчёт</b><small>Вопрос и таймер держат до ответа. Под любой торт-иллюзию.</small></span></div>
-          <div class="hk"><i>B</i><span><b>«Это не бутерброд.»</b><small>Ломает ожидание за секунду, без отсчёта, короче.</small></span></div>
-          <div class="hk"><i>C</i><span><b>«Угадайте, что внутри»</b><small>Зовёт в комментарии. Ответ в конце ролика.</small></span></div>
+        <p class="pt no">Так не работает</p>
+        <div class="mgrid three">
+          <figure><img src="img/mood/b14.jpg" alt="Пост с лентами и стикерами поверх продукта" loading="lazy"><figcaption class="no">стикеры поверх продукта</figcaption></figure>
+          <figure><img src="img/mood/b16.jpg" alt="Выпечка с нарисованными рожицами" loading="lazy"><figcaption class="no">рисунки на десерте</figcaption></figure>
+          <figure><img src="img/mood/a07.jpg" alt="Много шаблонов разных цветов" loading="lazy"><figcaption class="no">каждый пост в своём шаблоне</figcaption></figure>
         </div>
-        <table class="beats">
-          <tr><td>0.0–1.0 с</td><td>Торт целиком, сверху вопрос «Бутерброд или торт?». Английского титра нет, кадр чуть приближен.</td></tr>
-          <tr><td>1.0–4.2 с</td><td>Циферблат отсчитывает 3-2-1 под нарастание трека, щелчок на каждой цифре.</td></tr>
-          <tr><td>4.2–6.9 с</td><td>Дроп: вспышка, нож входит, штамп «Торт ✓».</td></tr>
-          <tr><td>6.9–9.0 с</td><td>Срез крупно: «Внутри медовик, а икра из мармелада».</td></tr>
-          <tr><td>9.0–11.8 с</td><td>Вилка в разрезе, состав по строке на долю: коржи, крем, карамель, орех.</td></tr>
-          <tr><td>11.8–15.9 с</td><td>Финал в вашей гамме: «Торт-бутерброд», 1 кг · 150 ₾, «Слово ИКРА в Direct».</td></tr>
-          <tr><td>подпись</td><td>Первая строка повторяет вопрос, дальше состав, цена и «слово ИКРА в Direct», как в вашем посте от 8 ноября.</td></tr>
-          <tr><td>серия</td><td>Тот же шаблон на другие торты-иллюзии: «Скала или торт?», «Остров или торт?». Снимать: целиком, разрез, срез.</td></tr>
-        </table>
-        <p class="eyebrow" style="margin:30px 0 0">Дальше по той же схеме: серия «… или торт?»</p>
-        <div class="series">
-          <div><img src="img/r5.jpg" alt=""><span>Скала или торт?</span></div>
-          <div><img src="img/r6.jpg" alt="" style="object-position:30% 50%"><span>Остров или торт?</span></div>
-        </div>
+        <ul class="rules">
+          <li><b>Работает:</b> один светлый фон, два базовых цвета и один акцент, мягкий свет сбоку, крупный заголовок по-русски.</li>
+          <li><b>Не работает:</b> тёмный фон со вспышкой, пять цветов в одной ленте, стикеры и надписи поверх торта, шаблонный английский.</li>
+        </ul>
       </div>
     </div>
+    <p class="note" style="margin-top:22px">Картинки в этом блоке: примеры из открытых источников, не наши работы и не макет вашего профиля.</p>
   </div>
 </section>
 
@@ -602,8 +596,8 @@
     <h2>Вы печёте. <mark>Картинку сделаем мы.</mark></h2>
     <p class="lead">Это короткий обзор по открытому профилю. Если интересно детальнее, по вашим референсам покажем, как профиль может выглядеть после правок.</p>
     <div class="ask">
-      <div><b>Видео, до которых не доходят руки</b><span>Скиньте всё, что лежит в телефоне. Быстро и красиво смонтируем, как ролик выше.</span></div>
-      <div><b>Детальный разбор</b><span>Ваши референсы, стиль, палитра, шапка профиля и рубрики: как всё будет выглядеть после правок.</span></div>
+      <div><b>Видео, до которых не доходят руки</b><span>Скиньте всё, что лежит в телефоне. Быстро и красиво смонтируем.</span></div>
+      <div><b>Детальный разбор</b><span>Ваши референсы, стиль и палитра, шапка профиля, рубрики: как всё будет выглядеть после правок.</span></div>
       <div><b>Статистика</b><span>Скрин по 5 последним рилсам: охват, досмотр, отправки. С ним посчитаем точно.</span></div>
     </div>
     <div class="sign">
@@ -646,133 +640,6 @@
     io.unobserve(e.target);
   }), { threshold: 0.25 });
   io.observe(rows);
-
-  // био
-  const BIO = [
-    "🎂 Торты и десерты на заказ · Батуми и Чакви\n👩🏼‍🍳 Диана: десерты как искусство 🪐\n🎄 Новогодний предзаказ открыт\nЦены и вкусы ↓ · заказ в Direct",
-    "Десерты, которые сначала фотографируют 🪐\nТорты, моти, шу · Батуми и Чакви\nПредзаказ за <span class=\"ph\">[N]</span> дня · доставка <span class=\"ph\">[район]</span>\nЦены ↓",
-    "👩🏼‍🍳 Диана · торты на заказ в Батуми\nМуссовые, медовик, моти-чизкейки 🪐\n🎄 Новый год: слово «ИКРА» в Direct\nВся карта десертов ↓"
-  ];
-  // макет профиля
-  let pf = "now";
-  const IMG = n => `img/${n}.jpg`;
-  function renderPhone() {
-    const nw = pf === "new";
-    const bioIdx = 0;
-    const bio = nw ? `<span class="chg">${BIO[bioIdx].replace(/\n/g, "<br>")}</span>` : "👩🏼‍🍳 Диана<br>Создаю десерты как искусство 🪐<br>Большой ассортимент<br>Карта десертов по ссылке ↓";
-    const hl = nw
-      ? [["Как заказать", "t", "?"], ["Цены", "t", "₾"], ["Отзывы", "t", "★"], ["Новый год 🎄", "g1"], ["Торты", "g8"], ["Мини-десерты", "g3"], ["Начинки", "g9"]]
-      : [["New year 🎄", "g1"], ["Отзывы", "t", "Reviews"], ["Моти-чизкейки", "g3"], ["cakes", "g4"], ["COOKIES", "r4"], ["Муссовые то…", "g7"], ["Шу", "r3"], ["Эклеры", "g6"], ["Price", "g2"], ["Начинки", "g9"], ["Тарты", "g7"]];
-    const grid = nw
-      ? [["f1", "BAND", 1], ["g1", "", 1], ["intro", "Знакомьтесь, Диана", 1], ["g2", ""], ["g3", "Моти-чизкейки"], ["g4", ""], ["g6", "Баскский чизкейк"], ["g7", ""], ["g9", "Наполеон · 4 вкуса"]]
-      : [["g1", "", 1], ["g2", ""], ["g3", ""], ["g4", ""], ["g5", ""], ["g6", ""], ["g7", ""], ["g8", ""], ["g9", ""]];
-    document.getElementById("phone").innerHTML = `
-      <div class="ig-bar">13.bakeshop</div>
-      <div class="ig-head"><span class="${nw ? "ring" : ""}"><img src="${IMG("avatar")}" alt="Аватар 13.bakeshop"></span>
-        <div class="ig-nums"><div><b>192</b>публикации</div><div><b>669</b>подписчиков</div><div><b>1</b>подписка</div></div></div>
-      <div class="ig-bio"><div class="nm">Торты и десерты | Batumi &amp; Chakvi</div>
-        <div class="cat">${nw ? '<span class="chg">Кондитерская</span>' : "Деятель искусств"}</div>${bio}<br><span class="lk">🔗 ${nw ? '<span class="chg">карта десертов (просмотр)</span>' : "tinyurl.com/13price"}</span></div>
-      <div class="ig-btns"><span>Подписаться</span><span>Сообщение</span></div>
-      <div class="ig-hl">${hl.map(([t, s, c]) => s === "t" ? `<div><i class="t">${c}</i>${t}</div>` : `<div><i style="background-image:url(${IMG(s)})"></i>${t}</div>`).join("")}</div>
-      <div class="ig-tabs"><span>▦</span><span>▶</span><span>☺</span></div>
-      <div class="ig-grid">${grid.map(([s, t, pin]) => s === "intro"
-        ? `<div style="background:#0F6B46;display:grid;place-items:center"><span style="color:#ECEAE3;font:900 13px/1 var(--sans);text-transform:uppercase;text-align:center;padding:8px">Знакомьтесь,<br>Диана<br><small style="font:500 10px var(--mono);opacity:.7">пост снимем</small></span>${pin ? "<s>📌</s>" : ""}</div>`
-        : t === "BAND" ? `<div style="background-image:url(${IMG(s)})"><b class="tb">Это не бутерброд</b><s>📌</s></div>`
-        : `<div style="background-image:url(${IMG(s)})">${t ? `<em>${t}</em>` : ""}${pin ? "<s>📌</s>" : ""}</div>`).join("")}</div>`;
-  }
-  document.querySelectorAll("[data-pf]").forEach(b => b.onclick = () => {
-    pf = b.dataset.pf; document.querySelectorAll("[data-pf]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderPhone();
-    document.getElementById("phone").scrollTop = 0;
-  });
-  renderPhone();
-
-  // стиль с нами: два направления × три палитры
-  const ST = {
-    A: {
-      pals: [
-        { n: "Крем и эспрессо", bg: "#f3ede4", ink: "#3a2418", acc: "#c98a4b", tint: "#e8b98a" },
-        { n: "Бордо", bg: "#f1e7e1", ink: "#4a1018", acc: "#8c1c2b", tint: "#c0485a" },
-        { n: "Графит и молоко", bg: "#ecebe7", ink: "#1b1b1b", acc: "#8a857a", tint: "#9aa0a6" }
-      ],
-      hl: [["Как заказать", "?"], ["Цены", "₾"], ["Отзывы", "★"], ["Новый год", "№"], ["Торты", "Т"]],
-      tiles: [
-        ["p", "g9", "наполеон", 1], ["t", "Бутерброд<br>или торт?", "рилс · что внутри", 1, "bg"], ["p", "g7", ""],
-        ["p", "g3", "моти"], ["t", "№13", "bakeshop · Батуми", 0, "acc"], ["p", "g6", ""],
-        ["p", "r4", ""], ["t", "Новый год<br>за столом", "предзаказ открыт", 0, "ink"], ["p", "g2", ""],
-        ["p", "r5", ""], ["p", "r3", "шу"], ["t", "Диана<br>на кухне", "бэкстейдж · рубрика", 0, "bg"]
-      ],
-      moods: ["a03", "a08", "a09", "a11"],
-      title: "A · Редакционный",
-      notes: [
-        ["Один торт, один герой", "Чистый фон, свет сбоку, как на ваших лучших кадрах. Торт снимаем как предмет в журнале."],
-        ["Каждый третий пост: текстовая плитка", "Хук, сезон, знакомство с Дианой. Плитка в цвет палитры, поэтому сетка не пестрит."],
-        ["Одна цветокоррекция на всё", "Тёплые тени, чуть приглушённый цвет. Лента выглядит как одна серия."],
-        ["Подписи мелкие, курсивом", "Работает на премиальные торты и иллюзии, где продукт и так останавливает взгляд."],
-        ["Кому подходит", "Если цель: продавать дороже и брать большие заказы на праздники."]
-      ]
-    },
-    B: {
-      pals: [
-        { n: "Карамель", bg: "#141414", ink: "#141414", acc: "#d9873e", c2: "#f3ede4" },
-        { n: "Фисташка и вишня", bg: "#7a1222", ink: "#7a1222", acc: "#bccb93", c2: "#f4d9dc" },
-        { n: "Небо и шоколад · нам нравится", bg: "#3a2418", ink: "#3a2418", acc: "#a9d2ee", c2: "#f6dfb8" }
-      ],
-      hl: [["Как заказать", "?"], ["Цены", "₾"], ["Отзывы", "★"], ["Новый год", "НГ"], ["Мини", "М"]],
-      tiles: [
-        ["h", "g9", "Наполеон · 4 вкуса", 1], ["c", "Новый год<br>предзаказ", "слово «ИКРА» в Direct", 1, "acc"], ["f", "g7", "Десерт недели", 0, "c2"],
-        ["f", "g3", "Моти-чизкейк", 0, "acc"], ["c", "Диана<br>на кухне", "бэкстейдж · рубрика", 0, "c2"], ["c", "Как<br>заказать", "3 шага · в закрепе", 0, "ink"],
-        ["f", "g6", "Баскский чизкейк", 0, "c2"], ["h", "r5", "Это не скала"], ["c", "Что<br>внутри?", "ответ в карусели", 0, "acc"],
-        ["f", "r3", "Шу", 0, "acc"], ["h", "r6", "Это не мох"], ["f", "r4", "Муссовые торты", 0, "c2"]
-      ],
-      moods: ["b17", "b20", "b23", "b26"],
-      title: "B · Яркий коммерческий",
-      notes: [
-        ["Цвет на каждый пост", "Однотонный фон, продукт в центре, крупный заголовок. Пост читается с первой секунды."],
-        ["Заголовки по-русски и коротко", "Что это и как заказать. Английские надписи на обложках уходят."],
-        ["Три цвета чередуются", "Ленту узнают в рекомендациях ещё до того, как прочитают ник."],
-        ["Без стикеров и рисунков", "Только цвет, фото и шрифт. Так макет не устаревает через сезон."],
-        ["Кому подходит", "Мини-десерты, сезонные наборы, праздничные предзаказы: всё, что продаётся быстрым решением."]
-      ]
-    }
-  };
-  let st = "B", pi = 2;
-  function renderStyle() {
-    const S = ST[st], P = S.pals[pi], A = st === "A";
-    document.getElementById("pal").innerHTML = S.pals.map((q, k) =>
-      `<button aria-pressed="${k === pi}" data-pi="${k}"><i>${[q.bg === q.ink ? q.c2 : q.bg, q.acc, q.ink].map(c => `<b style="background:${c}"></b>`).join("")}</i>${q.n}</button>`).join("");
-    document.querySelectorAll("[data-pi]").forEach(b => b.onclick = () => { pi = +b.dataset.pi; renderStyle(); });
-    const col = k => k === "bg" ? (A ? P.bg : P.c2) : P[k];
-    const txt = k => k === "ink" ? (A ? P.bg : P.acc) : (A && k === "acc") ? P.bg : P.ink;
-    const tile = ([kind, a, b, pin, c]) => {
-      const pn = pin ? "<s>📌</s>" : "";
-      if (kind === "p") return `<div class="pA" style="--tint:${P.tint};background-image:url(${IMG(a)})">${b ? `<em class="cA">${b}</em>` : ""}${pn}</div>`;
-      if (kind === "t") return `<div class="tA" style="background:${col(c)};color:${txt(c)}"><span>${a}<small>${b}</small></span>${pn ? pn.replace("<s>", `<s style="color:${txt(c)}">`) : ""}</div>`;
-      if (kind === "c") return `<div class="tB" style="background:${col(c)};color:${txt(c)}"><span>${a}</span><small>${b}</small>${pn}</div>`;
-      if (kind === "f") return `<div class="fB" style="background:${col(c)}"><b style="color:${P.ink}">${b}</b><span style="background-image:url(${IMG(a)})"></span></div>`;
-      return `<div class="hB" style="background-image:url(${IMG(a)})"><b style="background:${P.acc};color:${P.ink}">${b}</b>${pn}</div>`;
-    };
-    const hlBg = A ? P.bg : P.acc, hlC = P.ink;
-    document.getElementById("phone2").innerHTML = `
-      <div class="ig-bar">13.bakeshop</div>
-      <div class="ig-head"><span class="ring" style="background:conic-gradient(${P.acc},${A ? P.ink : P.c2},${P.acc})"><img src="${IMG("avatar")}" alt="Аватар 13.bakeshop"></span>
-        <div class="ig-nums"><div><b>192</b>публикации</div><div><b>669</b>подписчиков</div><div><b>1</b>подписка</div></div></div>
-      <div class="ig-bio"><div class="nm">Торты и десерты | Batumi &amp; Chakvi</div><div class="cat">Кондитерская</div>${BIO[0].replace(/\n/g, "<br>")}<br><span class="lk">🔗 карта десертов</span></div>
-      <div class="ig-btns"><span>Подписаться</span><span>Сообщение</span></div>
-      <div class="ig-hl">${S.hl.map(([t, c]) => `<div><i class="t" style="background:${hlBg};color:${hlC};border-color:${A ? P.acc : P.acc};${A ? "font:italic 600 22px 'Cormorant Garamond',serif" : "font-weight:900"}">${c}</i>${t}</div>`).join("")}</div>
-      <div class="ig-tabs"><span>▦</span><span>▶</span><span>☺</span></div>
-      <div class="ig-grid">${S.tiles.map(tile).join("")}</div>`;
-    document.getElementById("stNotes").innerHTML = `
-      <h3 style="margin-top:0">${S.title}</h3>
-      <div class="moods">${S.moods.map(m => `<img src="img/ref/${m}.jpg" alt="Референс" loading="lazy">`).join("")}</div>
-      <p class="note" style="margin:0 0 16px">референсы с Pinterest, по ним собрано направление</p>
-      <ul>${S.notes.map(([h, t]) => `<li><b>${h}</b>${t}</li>`).join("")}</ul>
-      <p class="note" style="margin-top:14px">Фото в макете ваши, цвет на них наложен прямо в браузере, чтобы показать идею. В работе это будет нормальная цветокоррекция и новые съёмки под выбранный стиль. Цифры профиля оставили как сейчас: стиль сам по себе подписчиков не обещает.</p>`;
-  }
-  document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
-    st = b.dataset.st; pi = 0; document.querySelectorAll("[data-st]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderStyle();
-    document.getElementById("phone2").scrollTop = 0;
-  });
-  renderStyle();
 
 </script>
 </body>

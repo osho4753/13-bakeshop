@@ -106,6 +106,15 @@
   .grid9 .frame { padding: 38% 12% 8%; } .grid9 .frame span { display: block; width: 100%; height: 100%; background: center / cover; }
   .grid9 .frame b { position: absolute; left: 6px; right: 6px; top: 5px; color: var(--choc); font-size: 10px; }
 
+  .sw4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .sw4 div { aspect-ratio: 3 / 4; display: flex; align-items: flex-end; padding: 8px; color: var(--milk); } .sw4 b { font-size: 13px; }
+  .combos { display: grid; gap: 8px; }
+  .combo { display: flex; align-items: center; } .combo i { width: 34px; height: 40px; flex: none; }
+  .combo span { padding-left: 12px; font-size: 13px; color: var(--milk-dim); } .combo b { display: block; color: var(--milk); font-size: 16px; }
+  .mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mg figure { margin: 0; position: relative; } .mg img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .mg figcaption { position: absolute; left: 4px; bottom: 4px; font: 700 10px var(--sans); background: var(--sage); color: var(--ink); padding: 2px 5px; }
+  .mg figcaption.no { background: var(--amber); }
   /* рилс */
   .player { position: relative; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
   .player video { height: 100%; max-height: 100%; aspect-ratio: 9 / 16; max-width: 100%; object-fit: cover; background: #000; box-shadow: 0 0 0 3px var(--milk); }
@@ -198,24 +207,32 @@
       <div class="push"></div>
     </section>
 
-    <!-- 6 · стиль ленты -->
+    <!-- 6 · направление -->
     <section class="slide">
-      <div class="eyebrow">Как лента выглядела бы с нами</div>
-      <h2>Один стиль, палитра <em>«небо и шоколад»</em></h2>
-      <div class="seg ui" role="group" aria-label="Лента"><button id="gNow" aria-pressed="false">Сейчас</button><button id="gNew" aria-pressed="true">С нами</button></div>
-      <div class="grid9 ui" id="grid9"></div>
-      <p class="sub push">Набросок на ваших фото. Финальную палитру выберем вместе с вами.</p>
+      <div class="eyebrow">Направление, не готовый стиль</div>
+      <h2>Ваши цвета и <em>один акцент</em></h2>
+      <div class="sw4"><div style="background:#F1EFEB;color:#48281F"><b>Белый</b></div><div style="background:#C9A46A;color:#2a1810"><b>Мёд</b></div><div style="background:#9D6A3F"><b>Карамель</b></div><div style="background:#48281F"><b>Шоколад</b></div></div>
+      <div class="combos">
+        <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#A9D2EE"></i><span><b>+ небо</b>нам нравится больше всего</span></div>
+        <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#C9A46A"></i><i style="background:#BCCB93"></i><span><b>+ фисташка</b>мягко, к муссовым</span></div>
+        <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#8C1C2B"></i><span><b>+ вишня</b>к Новому году</span></div>
+      </div>
+      <p class="sub push">Готовый вид предложим, когда увидим ваши видео и то, что нравится вам.</p>
     </section>
 
-    <!-- 7 · рилс -->
+    <!-- 7 · что работает в картинке -->
     <section class="slide">
-      <div class="eyebrow">Демо на ваших кадрах · 16 секунд</div>
-      <h2>«Бутерброд <em>или торт?</em>»</h2>
-      <div class="player ui">
-        <video id="demo" src="video/reel2.mp4" poster="video/poster.jpg" muted loop playsinline preload="metadata"></video>
-        <button id="snd" aria-label="Включить звук">🔇 нажмите для звука</button>
+      <div class="eyebrow">Картинка</div>
+      <h2>Что работает, <em>а что нет</em></h2>
+      <div class="mg">
+        <figure><img src="img/mood/a03.jpg" alt=""><figcaption>один фон</figcaption></figure>
+        <figure><img src="img/mood/b26.jpg" alt=""><figcaption>много воздуха</figcaption></figure>
+        <figure><img src="img/mood/b23.jpg" alt=""><figcaption>заголовок сверху</figcaption></figure>
+        <figure><img src="img/mood/b14.jpg" alt=""><figcaption class="no">стикеры</figcaption></figure>
+        <figure><img src="img/mood/b16.jpg" alt=""><figcaption class="no">рисунки</figcaption></figure>
+        <figure><img src="img/mood/a07.jpg" alt=""><figcaption class="no">разнобой</figcaption></figure>
       </div>
-      <p class="sub">Вопрос, отсчёт, разрез на дропе, потом начинка. Тот же ролик от 8 ноября, только смонтирован заново.</p>
+      <p class="sub push">Один светлый фон, два базовых цвета и акцент. Без стикеров и надписей поверх торта. Примеры из открытых источников.</p>
     </section>
 
     <!-- 8 · финал -->
@@ -249,11 +266,7 @@
     syncDemo();
     if (cur === TEST) { const m = document.getElementById("meter"); m.classList.remove("go"); void m.offsetWidth; m.classList.add("go"); }
   }
-  const demo = document.getElementById("demo"), snd = document.getElementById("snd");
-  function syncDemo() { if (cur === DEMO) demo.play().catch(() => {}); else demo.pause(); }
-  snd.addEventListener("click", (e) => { e.stopPropagation(); demo.muted = !demo.muted; if (!demo.muted) { demo.currentTime = 0; demo.play().catch(() => {}); }
-    snd.textContent = demo.muted ? "🔇 нажмите для звука" : "🔊 звук включён"; });
-  demo.addEventListener("click", (e) => { e.stopPropagation(); demo.paused ? demo.play() : demo.pause(); });
+  function syncDemo() {}
   const next = () => show(cur + 1), prev = () => show(cur - 1);
   document.getElementById("bNext").onclick = next; document.getElementById("bPrev").onclick = prev;
   addEventListener("keydown", (e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
@@ -265,30 +278,6 @@
     e.stopPropagation(); document.querySelectorAll(".acc button").forEach((x) => x.setAttribute("aria-expanded", String(x === b)));
   }));
   document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", (e) => { e.stopPropagation(); c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); }));
-
-  // лента: сейчас (их сетка как есть) против одного стиля в палитре «небо и шоколад»
-  const g9 = document.getElementById("grid9");
-  const NOW = ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"].map(n => `<div style="background-image:url(img/${n}.jpg)"></div>`).join("");
-  const sky = "#a9d2ee", choc = "#3a2418", cream = "#f6dfb8";
-  const NEW = [
-    `<div class="band" style="background-image:url(img/g9.jpg)"><b>Наполеон · 4 вкуса</b></div>`,
-    `<div style="background:${sky};color:${choc}"><b>Новый год<br>предзаказ</b><small>слово «ИКРА» в Direct</small></div>`,
-    `<div class="frame" style="background:${cream}"><b>Десерт недели</b><span style="background-image:url(img/g7.jpg)"></span></div>`,
-    `<div class="frame" style="background:${sky}"><b>Моти-чизкейк</b><span style="background-image:url(img/g3.jpg)"></span></div>`,
-    `<div style="background:${cream};color:${choc}"><b>Диана<br>на кухне</b><small>бэкстейдж · рубрика</small></div>`,
-    `<div style="background:${choc};color:${sky}"><b>Как<br>заказать</b><small>3 шага · в закрепе</small></div>`,
-    `<div class="frame" style="background:${cream}"><b>Баскский чизкейк</b><span style="background-image:url(img/g6.jpg)"></span></div>`,
-    `<div class="band" style="background-image:url(img/r5.jpg)"><b>Скала или торт?</b></div>`,
-    `<div style="background:${sky};color:${choc}"><b>Что<br>внутри?</b><small>ответ в карусели</small></div>`
-  ].join("");
-  function grid(mode) {
-    g9.innerHTML = mode === "now" ? NOW : NEW;
-    document.getElementById("gNow").setAttribute("aria-pressed", String(mode === "now"));
-    document.getElementById("gNew").setAttribute("aria-pressed", String(mode !== "now"));
-  }
-  document.getElementById("gNow").onclick = (e) => { e.stopPropagation(); grid("now"); };
-  document.getElementById("gNew").onclick = (e) => { e.stopPropagation(); grid("new"); };
-  grid("new");
 
   document.querySelectorAll(".ui").forEach((u) => u.addEventListener("pointerup", (e) => e.stopPropagation()));
 
