@@ -115,6 +115,13 @@
   .mg figure { margin: 0; position: relative; } .mg img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
   .mg figcaption { position: absolute; left: 4px; bottom: 4px; font: 700 10px var(--sans); background: var(--sage); color: var(--ink); padding: 2px 5px; }
   .mg figcaption.no { background: var(--amber); }
+  .cvs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cvs p { margin: 6px 0 0; font: 600 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--milk-dim); }
+  .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .cg i { aspect-ratio: 3 / 4; display: block; position: relative; }
+  .cg.cov u { position: absolute; left: 12%; right: 12%; top: 12%; height: 9%; }
+  .cg.cov s { position: absolute; left: 22%; right: 22%; top: 34%; bottom: 14%; border-radius: 50% 50% 8% 8%; }
+  .cg.cov em { position: absolute; left: 12%; width: 30%; top: 24%; height: 4%; }
   /* рилс */
   .player { position: relative; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
   .player video { height: 100%; max-height: 100%; aspect-ratio: 9 / 16; max-width: 100%; object-fit: cover; background: #000; box-shadow: 0 0 0 3px var(--milk); }
@@ -143,7 +150,7 @@
 <div class="stage">
   <div class="deck" id="deck" aria-roledescription="сторис" aria-label="Короткий обзор Instagram 13.bakeshop">
     <div class="bars" id="bars"></div>
-    <div class="who"><img src="img/avatar.jpg" alt="Аватар 13.bakeshop"><span>13.bakeshop × NoRules</span><small id="count">1 / 8</small></div>
+    <div class="who"><img src="img/avatar.jpg" alt="Аватар 13.bakeshop"><span>13.bakeshop × NoRules</span><small id="count">1 / 9</small></div>
 
     <!-- 1 · обложка -->
     <section class="slide on">
@@ -218,6 +225,18 @@
         <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#8C1C2B"></i><span><b>+ вишня</b>к Новому году</span></div>
       </div>
       <p class="sub push">Готовый вид предложим, когда увидим ваши видео и то, что нравится вам.</p>
+    </section>
+
+    <!-- 6b · упор -->
+    <section class="slide">
+      <div class="eyebrow">На что делаем упор</div>
+      <h2>Визуал и <em>обложки</em></h2>
+      <p class="sub">Профиль открывают и видят не ролики, а обложки. Случайный кадр рассыпает ленту. Обложки в одном стиле делают из сетки витрину.</p>
+      <div class="cvs">
+        <div><div class="cg"><i style="background:#2b211c"></i><i style="background:#7d6a5c"></i><i style="background:#d9d2c7"></i><i style="background:#121212"></i><i style="background:#a8743f"></i><i style="background:#5b4a3e"></i></div><p>случайный кадр</p></div>
+        <div><div class="cg cov"><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i></div><p>один стиль</p></div>
+      </div>
+      <p class="sub push">Сейчас у ваших рилсов обложек нет. Схема, не макет.</p>
     </section>
 
     <!-- 7 · что работает в картинке -->

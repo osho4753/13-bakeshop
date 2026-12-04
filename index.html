@@ -242,6 +242,22 @@
   .mgrid figcaption { position: absolute; left: 6px; right: 6px; bottom: 6px; font: 600 11px/1.25 var(--sans); background: var(--sage); color: var(--ink); padding: 4px 6px; }
   .mgrid figcaption.no { background: var(--amber); }
   .mgrid.three img { filter: saturate(.85); }
+  .focus { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); }
+  .fgrid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; margin-top: 14px; align-items: start; } .fgrid > * { min-width: 0; }
+  .fcard { border: 2px solid var(--ink); padding: 26px; background: var(--paper); }
+  .fcard.main { background: var(--ink); color: var(--milk); border-color: var(--ink); }
+  .fcard .fn { font: 700 13px var(--mono); letter-spacing: .1em; color: var(--forest); } .fcard.main .fn { color: var(--sage); }
+  .fcard h3 { font: 900 30px/1 var(--sans); text-transform: uppercase; letter-spacing: -0.01em; margin: 10px 0 12px; }
+  .fcard p { margin: 0; font-size: 16px; line-height: 1.55; } .fcard.main > p { color: rgba(236,234,227,.82); }
+  .cvs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+  .cvs p { margin: 8px 0 0 !important; font: 600 12px var(--mono) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--milk) !important; }
+  .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .cg i { aspect-ratio: 3 / 4; display: block; position: relative; }
+  .cg.cov u { position: absolute; left: 12%; right: 12%; top: 12%; height: 9%; }
+  .cg.cov s { position: absolute; left: 22%; right: 22%; top: 34%; bottom: 14%; border-radius: 50% 50% 8% 8%; }
+  .cg.cov em { position: absolute; left: 12%; width: 30%; top: 24%; height: 4%; }
+  .fcard.main .note { color: rgba(236,234,227,.55); margin-top: 10px; }
+  @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
   .rules { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
   .rules li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   @media (max-width: 860px) { .pal2, .mood { grid-template-columns: 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } .mgrid.three { grid-template-columns: repeat(3, 1fr); } }
@@ -582,6 +598,27 @@
           <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#A9D2EE;flex:1.4"></i><span><b>Шоколад + небо</b>Нам нравится больше всего: свежо и необычно для кондитерской.</span></div>
           <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#C9A46A"></i><i style="background:#BCCB93;flex:1.4"></i><span><b>Мёд + фисташка</b>Мягко, по-весеннему, хорошо с муссовыми тортами.</span></div>
           <div class="combo"><i style="background:#F1EFEB"></i><i style="background:#48281F"></i><i style="background:#8C1C2B;flex:1.4"></i><span><b>Шоколад + вишня</b>Праздничнее и дороже, к Новому году и тортам на заказ.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="focus">
+      <p class="pt">На что мы делаем упор</p>
+      <div class="fgrid">
+        <div class="fcard">
+          <span class="fn">01</span>
+          <h3>Визуал</h3>
+          <p>Один стиль на всю ленту: светлый фон, мягкий свет, ваши цвета и один акцент. Так любой пост узнают как ваш ещё до того, как прочитают ник.</p>
+        </div>
+        <div class="fcard main">
+          <span class="fn">02</span>
+          <h3>Обложки рилсов</h3>
+          <p>Человек открывает профиль и видит не ролики, а их обложки. Если на обложке случайный кадр, лента рассыпается, даже когда сами фото красивые. Обложки в одном стиле и с понятным заголовком превращают сетку в витрину: сразу видно, что вы печёте и что можно заказать. Сейчас у ваших рилсов обложек нет.</p>
+          <div class="cvs">
+          <div><div class="cg"><i style="background:#2b211c"></i><i style="background:#7d6a5c"></i><i style="background:#d9d2c7"></i><i style="background:#121212"></i><i style="background:#a8743f"></i><i style="background:#5b4a3e"></i></div><p>Случайный кадр из видео</p></div>
+          <div><div class="cg cov"><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#F1EFEB"><u style="background:#48281F"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i><i style="background:#48281F"><u style="background:#F1EFEB"></u><s style="background:#C9A46A"></s><em style="background:#A9D2EE"></em></i></div><p>Обложки в одном стиле</p></div>
+        </div>
+        <p class="note">Схема, а не макет вашего профиля.</p>
         </div>
       </div>
     </div>
