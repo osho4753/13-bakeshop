@@ -211,7 +211,14 @@
   .vfacts div { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--mline); }
   .vfacts b { display: block; font-size: clamp(30px, 3.6vw, 44px); font-weight: 900; letter-spacing: -0.03em; color: var(--sage); line-height: 1; }
   .vfacts span { color: var(--milk-dim); font-size: 15px; }
-  .audit-d { margin-top: 30px; } .audit-d summary { cursor: pointer; font-weight: 700; color: var(--milk); padding: 10px 0; }
+  .audit-d { margin-top: 14px; border: 1px solid var(--mline); } .audit-d + .audit-d { margin-top: -1px; }
+  .verdict + .audit-d { margin-top: 36px; }
+  .audit-d summary { cursor: pointer; font-weight: 700; color: var(--milk); padding: 18px 22px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .audit-d summary::-webkit-details-marker { display: none; }
+  .audit-d summary::after { content: "+"; font: 400 28px/1 var(--sans); color: var(--sage); transition: transform .25s; }
+  .audit-d[open] summary::after { transform: rotate(45deg); }
+  .audit-d summary:hover { background: rgba(255,255,255,.04); }
+  .audit-d > .reels-grid, .audit-d > .audit { margin: 0 22px 22px; } .audit-d > .reels-grid { margin-top: 30px; }
   .audit-d .audit { margin-top: 12px; }
   .duo { display: grid; grid-template-columns: repeat(3, minmax(0, 150px)); gap: 10px; margin-top: 14px; }
   .duo figure { margin: 0; position: relative; } .duo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border: 1px solid var(--line); }
@@ -503,7 +510,27 @@
         <div><b>до 10 недель</b><span>подряд без единой публикации</span></div>
       </div>
     </div>
-<details class="audit-d"><summary>Подробно: все рилсы 2026 года</summary><div class="audit">ВЫВОД  ·  13.bakeshop  ·  2026: 47 фото/карусели + 6 рилсов  ·  просмотры скрыты
+<details class="audit-d" id="chartsD"><summary>График: рилсы по годам и публикации по месяцам</summary>
+    <div class="reels-grid">
+      <div>
+        <p class="chart-t">Рилсов за год<span>2026 до 3 декабря</span></p>
+        <div class="years" id="years">
+          <div class="yr" data-v="7"><div class="col"><b>7</b></div></div>
+          <div class="yr" data-v="7"><div class="col"><b>7</b></div></div>
+          <div class="yr" data-v="16"><div class="col"><b>16</b></div></div>
+          <div class="yr now" data-v="6"><div class="col"><b>6</b></div></div>
+        </div>
+        <div class="ylab"><span>2023*</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <p class="note" style="margin-top:10px">* с июля 2023, первый рилс в профиле</p>
+      </div>
+      <div>
+        <p class="chart-t">Публикации 2026 по месяцам<span>квадрат = пост, зелёный = рилс, штриховка = пауза 7+ недель</span></p>
+        <div class="months" id="months"></div>
+        <div class="mlab"><span>Я</span><span>Ф</span><span>М</span><span>А</span><span>М</span><span>И</span><span>И</span><span>А</span><span>С</span><span>О</span><span>Н</span><span>Д</span></div>
+      </div>
+    </div>
+</details>
+<details class="audit-d"><summary>Аналитика: все рилсы 2026 года</summary><div class="audit">ВЫВОД  ·  13.bakeshop  ·  2026: 47 фото/карусели + 6 рилсов  ·  просмотры скрыты
 
 <b>РИЛСЫ 2026</b>
   03 фев   скала со мхом          без подписи   «жалко было бы и съесть»
@@ -634,6 +661,25 @@
   });
 
   // анимации при появлении
+  // публикации 2026 по месяцам: p = фото, r = рилс
+  const M = [[7,0],[13,1],[2,1],[0,0],[13,1],[0,0],[4,1],[0,0],[1,0],[3,0],[3,2],[1,0]];
+  const GAP = [3, 5, 7];
+  const months = document.getElementById("months");
+  M.forEach(([p, r], i) => {
+    const d = document.createElement("div"); d.className = "mo" + (GAP.includes(i) ? " gap" : "");
+    for (let k = 0; k < p; k++) d.insertAdjacentHTML("beforeend", "<i></i>");
+    for (let k = 0; k < r; k++) d.insertAdjacentHTML("beforeend", '<i class="r"></i>');
+    months.appendChild(d);
+  });
+
+  // столбики растут, когда открыли график
+  const yrs = document.getElementById("years");
+  document.getElementById("chartsD").addEventListener("toggle", (e) => {
+    yrs.querySelectorAll(".yr .col").forEach((c) => c.style.height = "0px");
+    if (e.target.open) requestAnimationFrame(() => requestAnimationFrame(() =>
+      yrs.querySelectorAll(".yr").forEach(y => y.querySelector(".col").style.height = Math.round(y.dataset.v / 16 * 190) + "px")));
+  });
+
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     if (e.target.id === "rows") { e.target.querySelectorAll(".bar i").forEach(i => i.style.width = i.dataset.w + "%"); e.target.classList.add("on"); }
