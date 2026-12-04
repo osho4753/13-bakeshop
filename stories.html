@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="13.bakeshop × NoRules">
+<meta property="og:description" content="Короткий обзор профиля: что уже работает и что мешает приводить заказы. Вы печёте, картинку сделаем мы.">
+<meta property="og:image" content="https://osho4753.github.io/13-bakeshop/img/cover.jpg">
+<meta property="og:url" content="https://osho4753.github.io/13-bakeshop/">
+<meta name="twitter:card" content="summary_large_image">
+<title>13.bakeshop × NoRules: коротко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  /* Короткая версия разбора в формате сторис: одна карточка = одна мысль. Стиль NoRules: ink, milk, forest, sage, без скруглений. */
+  :root {
+    color-scheme: dark;
+    --ink: #0B0F0D; --ink2: #141a17; --milk: #ECEAE3; --paper: #F5F3EE; --forest: #0F6B46; --sage: #9FC3AE; --amber: #C9762B;
+    --milk-dim: rgba(236, 234, 227, 0.74); --line: rgba(236, 234, 227, 0.2);
+    --sky: #a9d2ee; --choc: #3a2418; --cream: #f6dfb8;
+    --sans: "Onest", "Helvetica Neue", Arial, sans-serif; --serif: "Cormorant Garamond", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--milk); color: var(--milk); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .stage { position: relative; height: 100%; display: grid; place-items: center; padding: 12px max(12px, env(safe-area-inset-right, 0px)) 12px max(12px, env(safe-area-inset-left, 0px)); }
+  .deck { position: relative; width: min(440px, 100%); height: min(880px, 100%); overflow: hidden; background: var(--ink); box-shadow: 0 30px 70px rgba(11, 15, 13, 0.25); touch-action: pan-y; user-select: none; }
+  .bars { position: absolute; z-index: 20; left: 14px; right: 14px; top: 12px; display: flex; gap: 4px; }
+  .bars span { flex: 1; height: 3px; background: rgba(236, 234, 227, 0.28); overflow: hidden; }
+  .bars span b { display: block; height: 100%; width: 0; background: var(--milk); transition: width 0.35s ease; }
+  .bars span.done b { width: 100%; } .bars span.cur b { transition: none; }
+  .who { position: absolute; z-index: 20; left: 14px; right: 14px; top: 24px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+  .who img { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 2px var(--milk); }
+  .who small { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; opacity: 0.7; margin-left: auto; }
+
+  .slide { position: absolute; inset: 0; padding: 78px 22px 26px; display: flex; flex-direction: column; gap: 16px; isolation: isolate;
+    opacity: 0; visibility: hidden; transform: translateX(14px); transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s; }
+  .slide.on { opacity: 1; visibility: visible; transform: none; }
+  .photo { position: absolute; inset: 0; z-index: -1; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 15, 13, 0.6) 0%, rgba(11, 15, 13, 0.1) 36%, rgba(11, 15, 13, 0.9) 72%, var(--ink) 100%); }
+  .eyebrow { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  h1, h2 { margin: 0; font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+  h1 { font-size: 40px; } h2 { font-size: 31px; }
+  h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spacing: 0; font-size: 1.12em; color: var(--sage); }
+  .sub { margin: 0; font-size: 16px; line-height: 1.45; color: var(--milk-dim); }
+  .sub b { color: var(--milk); }
+  .push { margin-top: auto; }
+  .hint { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--milk-dim); display: flex; align-items: center; gap: 8px; }
+  .hint::after { content: "→"; font-family: var(--sans); font-size: 18px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(6px); } }
+  .ui { position: relative; z-index: 12; }
+
+  .polas { position: relative; flex: 1 1 0; min-height: 90px; max-height: 270px; }
+  .pola { position: absolute; height: 88%; aspect-ratio: 3 / 4; max-width: 48%; overflow: hidden; box-shadow: 0 0 0 4px var(--milk), 0 18px 40px rgba(0, 0, 0, 0.35); }
+  .pola img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* тест NoRules */
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
+  .vs b { display: block; font-size: 72px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.9; }
+  .vs span { font-size: 13px; color: var(--milk-dim); }
+  .vs .x { font-size: 34px; color: var(--sage); padding-bottom: 16px; }
+  .vs div:last-child b { color: var(--sage); }
+  .meter { height: 14px; background: var(--line); position: relative; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 57%; background: var(--milk); }
+  .meter u { position: absolute; top: -4px; bottom: -4px; left: 85%; width: 3px; background: var(--sage); }
+  .meter.go i { animation: grow 1s cubic-bezier(.2,.8,.2,1); }
+  @keyframes grow { from { width: 0; } }
+
+  /* что работает */
+  .acc { display: grid; gap: 8px; }
+  .acc button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 12px 14px; background: rgba(11, 15, 13, 0.82);
+    box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .acc .t { font-weight: 700; font-size: 16px; }
+  .acc .n { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); background: var(--sage); padding: 3px 8px; }
+  .acc .why { grid-column: 1 / -1; font-size: 14px; color: var(--milk-dim); max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+  .acc button[aria-expanded="true"] .why { max-height: 110px; margin-top: 4px; }
+
+  /* вывод */
+  .big { font-size: 34px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; margin: 0; }
+  .big mark { background: var(--forest); color: var(--milk); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 136px 1fr; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts b { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: var(--sage); }
+  .facts span { font-size: 14px; color: var(--milk-dim); }
+
+  /* что мешает */
+  .chips { display: grid; gap: 8px; }
+  .chip { all: unset; box-sizing: border-box; cursor: pointer; padding: 13px 15px; background: var(--paper); color: var(--ink); display: grid; gap: 3px; }
+  .chip .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6; }
+  .chip .p { font-weight: 700; font-size: 17px; }
+  .chip .f { font-size: 14px; color: var(--forest); font-weight: 700; display: none; }
+  .chip[aria-pressed="true"] { background: var(--sage); }
+  .chip[aria-pressed="true"] .f { display: block; }
+  .chip[aria-pressed="true"] .k::after { content: " · это сделаем мы"; }
+
+  /* стиль ленты */
+  .seg { display: inline-flex; border: 2px solid var(--milk); align-self: flex-start; }
+  .seg button { all: unset; cursor: pointer; padding: 7px 14px; font-size: 13px; font-weight: 700; color: var(--milk); }
+  .seg button[aria-pressed="true"] { background: var(--milk); color: var(--ink); }
+  .grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: none; align-self: center; width: min(100%, calc((100dvh - 430px) * 0.8)); min-width: 200px; }
+  .grid9 div { aspect-ratio: 4 / 5; background: center / cover no-repeat; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 6px; }
+  .grid9 b { font: 900 12px/0.95 var(--sans); text-transform: uppercase; letter-spacing: -0.01em; }
+  .grid9 small { font: 600 8px/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+  .grid9 .band b { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 6px 6px; background: var(--sky); color: var(--choc); }
+  .grid9 .frame { padding: 38% 12% 8%; } .grid9 .frame span { display: block; width: 100%; height: 100%; background: center / cover; }
+  .grid9 .frame b { position: absolute; left: 6px; right: 6px; top: 5px; color: var(--choc); font-size: 10px; }
+
+  /* рилс */
+  .player { position: relative; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
+  .player video { height: 100%; max-height: 100%; aspect-ratio: 9 / 16; max-width: 100%; object-fit: cover; background: #000; box-shadow: 0 0 0 3px var(--milk); }
+  .player button { all: unset; cursor: pointer; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 7px 14px;
+    background: rgba(11, 15, 13, 0.85); color: var(--milk); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; white-space: nowrap; }
+
+  /* финал */
+  .end h1 { font-size: 42px; }
+  .end .photo::after { background: linear-gradient(180deg, rgba(11, 15, 13, 0.35) 0%, rgba(11, 15, 13, 0.88) 34%, var(--ink) 62%); }
+  .offer { display: grid; gap: 8px; }
+  .offer div { padding: 12px 14px; background: rgba(11, 15, 13, 0.85); box-shadow: inset 0 0 0 1px var(--line); }
+  .offer b { display: block; font-size: 16px; } .offer span { font-size: 14px; color: var(--milk-dim); }
+  .full { all: unset; cursor: pointer; align-self: flex-start; background: var(--milk); color: var(--ink); font-weight: 700; font-size: 14px; padding: 10px 16px; }
+  .sign { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--milk-dim); }
+  .sign b { color: var(--milk); font-family: var(--sans); font-size: 16px; letter-spacing: -0.02em; text-transform: none; }
+
+  .nav { position: fixed; z-index: 30; bottom: max(18px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
+  .nav button { all: unset; cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; background: var(--ink); color: var(--milk); font-size: 18px; box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(0, 0, 0, 0.3); }
+  .acc button:focus-visible, .chip:focus-visible, .seg button:focus-visible, .nav button:focus-visible, .full:focus-visible, .player button:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+  @media (max-width: 699px) { .deck { height: 100%; } .slide { padding-bottom: 76px; } }
+  @media (min-width: 700px) { .stage { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); } }
+  @media (prefers-reduced-motion: reduce) { .slide, .bars b, .hint::after, .meter.go i { transition: none; animation: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck" aria-roledescription="сторис" aria-label="Короткий обзор Instagram 13.bakeshop">
+    <div class="bars" id="bars"></div>
+    <div class="who"><img src="img/avatar.jpg" alt="Аватар 13.bakeshop"><span>13.bakeshop × NoRules</span><small id="count">1 / 8</small></div>
+
+    <!-- 1 · обложка -->
+    <section class="slide on">
+      <div class="photo"><img src="img/g9.jpg" alt=""></div>
+      <div class="polas">
+        <div class="pola" style="left: 3%; top: 4%; transform: rotate(-5deg)"><img src="img/g3.jpg" alt="Моти-чизкейки"></div>
+        <div class="pola" style="right: 3%; top: 12%; transform: rotate(4deg)"><img src="img/g6.jpg" alt="Баскский чизкейк"></div>
+      </div>
+      <div class="push"></div>
+      <h1>13.bakeshop, мы посмотрели ваш <em>Instagram</em></h1>
+      <p class="sub"><b>Вы кондитер, ваше дело печь.</b> Картинку и маркетинг возьмём на себя мы. Коротко: что работает и что мешает.</p>
+      <div class="hint">Листайте вправо</div>
+    </section>
+
+    <!-- 2 · тест NoRules -->
+    <section class="slide">
+      <div class="eyebrow">Тест NoRules · 12 пунктов</div>
+      <h2>Десерты на уровне. Профиль <em>пока нет</em></h2>
+      <div class="push"></div>
+      <div class="vs"><div><b>57</b><span>из 100 сейчас</span></div><div class="x">→</div><div><b>85</b><span>после правок</span></div></div>
+      <div class="meter" id="meter"><i></i><u></u></div>
+      <p class="sub">Шапка, закрепы, хайлайты, сетка, ссылка: всё, что человек видит за первые три секунды в профиле.</p>
+    </section>
+
+    <!-- 3 · что работает -->
+    <section class="slide">
+      <div class="photo"><img src="img/r5.jpg" alt=""></div>
+      <div class="eyebrow">Это уже работает</div>
+      <h2>Это мы <em>не трогаем</em></h2>
+      <div class="push"></div>
+      <div class="acc ui">
+        <button aria-expanded="true"><span class="t">Фото продукта</span><span class="n">✓</span><span class="why">Срез крупным планом, светлый фон. Лучшие посты на белом смотрятся как одна витрина.</span></button>
+        <button aria-expanded="false"><span class="t">Подписи, которые продают</span><span class="n">✓</span><span class="why">Вес, цена, срок и кодовое слово «ИКРА». Человеку не нужно спрашивать «сколько стоит».</span></button>
+        <button aria-expanded="false"><span class="t">Сезонные коллекции</span><span class="n">✓</span><span class="why">Новый год, тыквенный чизкейк, штоллены. У каждой есть срок, это повод написать сейчас.</span></button>
+        <button aria-expanded="false"><span class="t">Торты-иллюзии</span><span class="n">✓</span><span class="why">Бутерброд с икрой, кит, скала со мхом. Зритель не верит, что это торт. Готовый материал для рилсов.</span></button>
+      </div>
+    </section>
+
+    <!-- 4 · вывод -->
+    <section class="slide">
+      <div class="eyebrow">Вывод</div>
+      <p class="big">Аудиторию вы держите. Для новых заказов нужны <mark>ваше лицо, рубрики и живой контент.</mark></p>
+      <div class="push"></div>
+      <div class="facts">
+        <div><b>16 → 6</b><span>рилсов: 2025 год против 2026-го</span></div>
+        <div><b>3 из 6</b><span>рилсов этого года без подписи и цены</span></div>
+        <div><b>10 недель</b><span>подряд без единой публикации, летом</span></div>
+      </div>
+    </section>
+
+    <!-- 5 · что мешает -->
+    <section class="slide">
+      <div class="eyebrow">Что мешает</div>
+      <h2>Четыре вещи, <em>нажмите</em> на каждую</h2>
+      <div class="chips ui">
+        <button class="chip" aria-pressed="false"><span class="k">Лента</span><span class="p">Пропал единый стиль: тёмный фон, случайные кадры</span><span class="f">Вернём один стиль на светлой базе</span></button>
+        <button class="chip" aria-pressed="false"><span class="k">Рилсы</span><span class="p">Нет обложек, надписи то по-английски, то никаких</span><span class="f">Обложки с крупным заголовком по-русски</span></button>
+        <button class="chip" aria-pressed="false"><span class="k">Вы</span><span class="p">В профиле только торты, вас не видно</span><span class="f">Бэкстейдж, короткий влог и рубрики</span></button>
+        <button class="chip" aria-pressed="false"><span class="k">Шапка</span><span class="p">Не ясно, что и как заказать; ссылка ведёт в Canva</span><span class="f">Шапка, закрепы, хайлайты и нормальное меню</span></button>
+      </div>
+      <div class="push"></div>
+    </section>
+
+    <!-- 6 · стиль ленты -->
+    <section class="slide">
+      <div class="eyebrow">Как лента выглядела бы с нами</div>
+      <h2>Один стиль, палитра <em>«небо и шоколад»</em></h2>
+      <div class="seg ui" role="group" aria-label="Лента"><button id="gNow" aria-pressed="false">Сейчас</button><button id="gNew" aria-pressed="true">С нами</button></div>
+      <div class="grid9 ui" id="grid9"></div>
+      <p class="sub push">Набросок на ваших фото. Финальную палитру выберем вместе с вами.</p>
+    </section>
+
+    <!-- 7 · рилс -->
+    <section class="slide">
+      <div class="eyebrow">Демо на ваших кадрах · 16 секунд</div>
+      <h2>«Бутерброд <em>или торт?</em>»</h2>
+      <div class="player ui">
+        <video id="demo" src="video/reel2.mp4" poster="video/poster.jpg" muted loop playsinline preload="metadata"></video>
+        <button id="snd" aria-label="Включить звук">🔇 нажмите для звука</button>
+      </div>
+      <p class="sub">Вопрос, отсчёт, разрез на дропе, потом начинка. Тот же ролик от 8 ноября, только смонтирован заново.</p>
+    </section>
+
+    <!-- 8 · финал -->
+    <section class="slide end">
+      <div class="photo"><img src="img/g6.jpg" alt=""></div>
+      <div class="push"></div>
+      <div class="eyebrow">Что дальше</div>
+      <h1>Вы печёте. Картинку <em>сделаем мы</em></h1>
+      <div class="offer">
+        <div><b>Видео, до которых не доходят руки</b><span>Скиньте всё, что лежит в телефоне. Быстро и красиво смонтируем.</span></div>
+        <div><b>Детальный разбор</b><span>По вашим референсам покажем, как профиль будет выглядеть после правок.</span></div>
+      </div>
+      <a class="full ui" href="index.html?full=1">Полная версия →</a>
+      <div class="sign"><b>no / rules</b> · agency</div>
+    </section>
+  </div>
+</div>
+<div class="nav"><button id="bPrev" aria-label="Назад">←</button><button id="bNext" aria-label="Дальше">→</button></div>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")], N = slides.length;
+  const bars = document.getElementById("bars"), count = document.getElementById("count");
+  bars.innerHTML = slides.map(() => "<span><b></b></span>").join("");
+  const DEMO = slides.findIndex(s => s.querySelector("video")), TEST = 1;
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    setBar();
+    count.textContent = (cur + 1) + " / " + N;
+    syncDemo();
+    if (cur === TEST) { const m = document.getElementById("meter"); m.classList.remove("go"); void m.offsetWidth; m.classList.add("go"); }
+  }
+  const demo = document.getElementById("demo"), snd = document.getElementById("snd");
+  function syncDemo() { if (cur === DEMO) demo.play().catch(() => {}); else demo.pause(); }
+  snd.addEventListener("click", (e) => { e.stopPropagation(); demo.muted = !demo.muted; if (!demo.muted) { demo.currentTime = 0; demo.play().catch(() => {}); }
+    snd.textContent = demo.muted ? "🔇 нажмите для звука" : "🔊 звук включён"; });
+  demo.addEventListener("click", (e) => { e.stopPropagation(); demo.paused ? demo.play() : demo.pause(); });
+  const next = () => show(cur + 1), prev = () => show(cur - 1);
+  document.getElementById("bNext").onclick = next; document.getElementById("bPrev").onclick = prev;
+  addEventListener("keydown", (e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
+  let sx = null, sy = null; const deck = document.getElementById("deck");
+  deck.addEventListener("pointerdown", (e) => { sx = e.clientX; sy = e.clientY; });
+  deck.addEventListener("pointerup", (e) => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) (dx < 0 ? next : prev)(); });
+
+  document.querySelectorAll(".acc button").forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation(); document.querySelectorAll(".acc button").forEach((x) => x.setAttribute("aria-expanded", String(x === b)));
+  }));
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", (e) => { e.stopPropagation(); c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true")); }));
+
+  // лента: сейчас (их сетка как есть) против одного стиля в палитре «небо и шоколад»
+  const g9 = document.getElementById("grid9");
+  const NOW = ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9"].map(n => `<div style="background-image:url(img/${n}.jpg)"></div>`).join("");
+  const sky = "#a9d2ee", choc = "#3a2418", cream = "#f6dfb8";
+  const NEW = [
+    `<div class="band" style="background-image:url(img/g9.jpg)"><b>Наполеон · 4 вкуса</b></div>`,
+    `<div style="background:${sky};color:${choc}"><b>Новый год<br>предзаказ</b><small>слово «ИКРА» в Direct</small></div>`,
+    `<div class="frame" style="background:${cream}"><b>Десерт недели</b><span style="background-image:url(img/g7.jpg)"></span></div>`,
+    `<div class="frame" style="background:${sky}"><b>Моти-чизкейк</b><span style="background-image:url(img/g3.jpg)"></span></div>`,
+    `<div style="background:${cream};color:${choc}"><b>Диана<br>на кухне</b><small>бэкстейдж · рубрика</small></div>`,
+    `<div style="background:${choc};color:${sky}"><b>Как<br>заказать</b><small>3 шага · в закрепе</small></div>`,
+    `<div class="frame" style="background:${cream}"><b>Баскский чизкейк</b><span style="background-image:url(img/g6.jpg)"></span></div>`,
+    `<div class="band" style="background-image:url(img/r5.jpg)"><b>Скала или торт?</b></div>`,
+    `<div style="background:${sky};color:${choc}"><b>Что<br>внутри?</b><small>ответ в карусели</small></div>`
+  ].join("");
+  function grid(mode) {
+    g9.innerHTML = mode === "now" ? NOW : NEW;
+    document.getElementById("gNow").setAttribute("aria-pressed", String(mode === "now"));
+    document.getElementById("gNew").setAttribute("aria-pressed", String(mode !== "now"));
+  }
+  document.getElementById("gNow").onclick = (e) => { e.stopPropagation(); grid("now"); };
+  document.getElementById("gNew").onclick = (e) => { e.stopPropagation(); grid("new"); };
+  grid("new");
+
+  document.querySelectorAll(".ui").forEach((u) => u.addEventListener("pointerup", (e) => e.stopPropagation()));
+
+  // автопролист как в сторис: время по объёму текста; пауза при удержании и 10 с после нажатия на интерактив
+  let holding = false, elapsed = 0, need = 6, lastT = performance.now(), uiUntil = 0;
+  function slideDur(sl) {
+    if (sl.querySelector("video")) return 17;
+    const words = (sl.innerText || "").split(/\s+/).filter(Boolean).length;
+    return Math.min(14, Math.max(5, 2.5 + words * 0.22));
+  }
+  function setBar() {
+    [...bars.children].forEach((b, k) => { b.classList.toggle("done", k < cur); b.classList.remove("cur"); b.firstChild.style.width = ""; });
+    bars.children[cur].classList.add("cur");
+    elapsed = 0; need = slideDur(slides[cur]);
+    bars.children[cur].firstChild.style.width = cur === N - 1 ? "100%" : "0%";
+  }
+  setInterval(() => {
+    const now = performance.now(), dt = (now - lastT) / 1000; lastT = now;
+    if (cur === N - 1 || deck.classList.contains("paused")) return;
+    elapsed += dt; bars.children[cur].firstChild.style.width = Math.min(100, elapsed / need * 100) + "%";
+    if (elapsed >= need) next();
+  }, 100);
+  const syncPause = () => deck.classList.toggle("paused", holding || Date.now() < uiUntil || document.hidden);
+  document.querySelectorAll(".ui").forEach((u) => u.addEventListener("pointerdown", () => { uiUntil = Date.now() + 10000; setTimeout(syncPause, 10050); }));
+  deck.addEventListener("pointerdown", () => { holding = true; syncPause(); });
+  addEventListener("pointerup", () => { holding = false; syncPause(); }, true);
+  addEventListener("pointercancel", () => { holding = false; syncPause(); }, true);
+  document.addEventListener("visibilitychange", syncPause);
+  const h = location.hash.match(/^#s(\d+)$/); show(h ? +h[1] - 1 : 0);
+</script>
+</body>
+</html>
