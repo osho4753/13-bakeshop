@@ -265,6 +265,13 @@
   .cg.cov em { position: absolute; left: 12%; width: 30%; top: 24%; height: 4%; }
   .fcard.main .note { color: rgba(236,234,227,.55); margin-top: 10px; }
   @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } }
+  .human { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); }
+  .hgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; } .hgrid > * { min-width: 0; }
+  .hgrid p { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+  .hl2 { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .hl2 li { background: var(--ink); color: var(--milk); padding: 14px 18px; font-weight: 700; font-size: 16px; }
+  .hl2 li::before { content: "● "; color: var(--sage); }
+  @media (max-width: 860px) { .hgrid { grid-template-columns: 1fr; } }
   .rules { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
   .rules li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   @media (max-width: 860px) { .pal2, .mood { grid-template-columns: 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } .mgrid.three { grid-template-columns: repeat(3, 1fr); } }
@@ -645,6 +652,23 @@
             <dt>Берём на себя</dt><dd>Контент-план и сценарии: что снимать, что выкладывать, какие тренды подхватить. Вам не нужно каждый раз придумывать.</dd>
           </dl>
         </div>
+      </div>
+    </div>
+
+    <div class="human">
+      <p class="pt">Рекомендация</p>
+      <h3 class="fh">Больше вас в профиле. <mark>Люди покупают у людей.</mark></h3>
+      <div class="hgrid">
+        <div>
+          <p>Торты в ленте уже красивые. Не хватает живого: вашего лица, историй о том, как появляется торт, бэкстейджа с кухни. Такие ролики обычно смотрят дольше и чаще пересылают, а профиль запоминают как человека, а не как витрину. Так растёт охват.</p>
+          <p class="note">Это рекомендация, а не условие. Если не хочется в кадр, ничего страшного: руки, процесс и ваш голос за кадром тоже работают.</p>
+        </div>
+        <ul class="hl2">
+          <li>Бэкстейдж с кухни</li>
+          <li>Как появился торт</li>
+          <li>Вы отвечаете на вопросы</li>
+          <li>Руки и голос за кадром</li>
+        </ul>
       </div>
     </div>
 
