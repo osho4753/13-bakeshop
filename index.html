@@ -273,6 +273,15 @@
   .hl2 li::before { content: "● "; color: var(--sage); }
   @media (max-width: 860px) { .hgrid { grid-template-columns: 1fr; } }
   .shot.top b { position: static; display: inline-block; margin-bottom: 8px; }
+  .itog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 36px; border-top: 1px solid var(--mline); } .itog > * { min-width: 0; }
+  .itog > div { padding: 22px 24px 8px 0; } .itog > div + div { padding-left: 24px; border-left: 1px solid var(--mline); }
+  .it-k { font: 700 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sage); margin: 0 0 12px; } .it-k.no { color: var(--amber); }
+  .itog ul { list-style: none; margin: 0; padding: 0; } .itog li { padding: 9px 0; border-bottom: 1px solid var(--mline); font-size: 16px; line-height: 1.4; }
+  .it-bar { display: flex; gap: 40px; align-items: center; margin-top: 36px; padding: 26px 28px; background: #050706; border: 2px solid var(--mline); }
+  .it-bar b { display: block; font: 900 44px/1 var(--sans); color: var(--sage); white-space: nowrap; } .it-bar span { font-size: 13px; color: var(--milk-dim); }
+  .it-bar p { margin: 0; font: 800 24px/1.3 var(--sans); }
+  .it-bar mark { background: var(--forest); color: var(--milk); padding: 0 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  @media (max-width: 860px) { .itog { grid-template-columns: 1fr; } .itog > div + div { padding-left: 0; border-left: 0; } .it-bar { flex-direction: column; align-items: flex-start; gap: 16px; } .it-bar p { font-size: 19px; } }
   .rules { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
   .rules li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
   @media (max-width: 860px) { .pal2, .mood { grid-template-columns: 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } .mgrid.three { grid-template-columns: repeat(3, 1fr); } }
@@ -361,7 +370,7 @@
   <div class="wrap">
     <div class="logo"><b>no</b><i>/</i><b>rules</b><span>agency</span></div>
     <nav class="nav" aria-label="Разделы">
-      <a href="#score">Тест NoRules</a><a href="#good">Что работает</a><a href="#fix">Что мешает</a><a href="#reels">Вывод</a><a href="#dir">Направление</a>
+      <a href="#score">Тест NoRules</a><a href="#good">Что работает</a><a href="#fix">Что мешает</a><a href="#reels">Вывод</a><a href="#dir">Направление</a><a href="#itog">Итог</a>
     </nav>
   </div>
 </header>
@@ -700,6 +709,32 @@
       </div>
     </div>
     <p class="note" style="margin-top:22px">Картинки в этом блоке: примеры из открытых источников, не наши работы и не макет вашего профиля.</p>
+  </div>
+</section>
+
+<!-- итог -->
+<section class="dark" id="itog">
+  <div class="wrap">
+    <p class="eyebrow">Итог</p>
+    <h2>Десерты на уровне. <mark>Профиль пока их не продаёт.</mark></h2>
+    <div class="itog">
+      <div>
+        <p class="it-k">Уже работает</p>
+        <ul><li>Фото продукта на светлом фоне</li><li>Подписи с ценой и весом</li><li>Сезонные коллекции</li><li>Торты-иллюзии, которые останавливают взгляд</li></ul>
+      </div>
+      <div>
+        <p class="it-k no">Мешает</p>
+        <ul><li>Лента потеряла единый стиль</li><li>Рилсов втрое меньше, и у них нет обложек</li><li>Паузы до 10 недель без публикаций</li><li>Вас не видно в профиле</li><li>Шапка и актуальные не отвечают «сколько и как заказать»</li></ul>
+      </div>
+      <div>
+        <p class="it-k">Куда двигаемся</p>
+        <ul><li>Один стиль на белой базе: ваши цвета и один акцент</li><li>Обложки рилсов в одном стиле</li><li>Регулярность по контент-плану</li><li>Больше вас и живого, если захотите</li></ul>
+      </div>
+    </div>
+    <div class="it-bar">
+      <div><b>57 → ≈85</b><span>тест NoRules сейчас и после правок</span></div>
+      <p>От вас торты и видео. <mark>Картинку, обложки и план берём на себя.</mark></p>
+    </div>
   </div>
 </section>
 
